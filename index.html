@@ -497,7 +497,7 @@ function openQuestion(i){
    body.appendChild(hint);
   }
   const buttons=document.createElement('div');buttons.className='answer-buttons';
-  [['salah','✕ Salah −20'],['benar','✓ Benar +5']].forEach(([type,label])=>{
+  [['salah','✕ Salah −20'],['benar','✓ Benar +20']].forEach(([type,label])=>{
    const b=document.createElement('button');b.className=type==='benar'?'correct':'wrong';
    b.textContent=label;b.onclick=()=>judge(i,type);buttons.appendChild(b)
   });
@@ -516,9 +516,9 @@ function judge(i,type){
   state.results[i]=type;
 
   if(type==='benar'){
-    state.points+=5;
+    state.points+=20;
   }else{
-    state.points-=5;
+    state.points-=20;
   }
 
   state.history.push({
